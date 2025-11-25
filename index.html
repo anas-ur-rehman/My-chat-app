@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Chat App</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="js/script.js"></script>
+    
+</head>
+<body>
+    <nav class="top-nav">
+        <ul>
+            <li><a href="#" class="active">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="main-content-wrapper">
+        <div id="chat-container">
+            <div id="chat-header">
+                <h2>Support Chat</h2>
+                <span class="status-dot online"></span>
+            </div>
+            
+            <div id="chat-messages">
+                <div id="message-template" style="display: none;">
+                    <div class="message-group received">
+                        <div class="message-bubble">
+                            <p></p>
+                        </div>
+                        <span class="timestamp"></span>  </div>
+</div>  
+
+                <div class="message-group received">
+                    <div class="message-bubble">
+                        <p>Hello! How can I help you today?</p>
+                    </div>
+                    <span class="timestamp">10:00 AM</span>
+                </div>
+
+                <div class="message-group sent">
+                    <div class="message-bubble">
+                        <p>Hi, I'm just testing out the new design.</p>
+                    </div>
+                    <span class="timestamp">10:01 AM</span>
+                </div>
+
+                 <div class="message-group received">
+                    <div class="message-bubble">
+                        <p>It looks much better now! The bubbles really help readability.</p>
+                    </div>
+                    <span class="timestamp">10:02 AM</span>
+                </div>
+            </div>
+
+            <div id="chat-input-area">
+                <input type="text" id="message-input" placeholder="Type a message...">
+                <button id="send-button">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                </button>
+            </div>      
+        </div>
+    </div>
+</body>
+</html>

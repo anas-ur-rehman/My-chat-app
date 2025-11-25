@@ -1,0 +1,225 @@
+/* --- CSS Variables & Reset --- */
+:root {
+    --primary-color: #0084ff; /* Modern Messenger-style blue */
+    --primary-dark: #006bcf;
+    --bg-light: #f0f2f5;
+    --bg-white: #ffffff;
+    --text-dark: #050505;
+    --text-medium: #65676b;
+    --bubble-received: #e4e6eb;
+    --border-color: #dbdbdb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    /* Modern sans-serif font stack */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-light);
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Top Navigation --- */
+.top-nav {
+    background-color: var(--bg-white);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    padding: 1rem 2rem;
+}
+
+.top-nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.top-nav a {
+    text-decoration: none;
+    color: var(--text-medium);
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+
+.top-nav a:hover, .top-nav a.active {
+    color: var(--primary-color);
+}
+
+/* --- Main Layout Wrapper --- */
+.main-content-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* --- Chat Container --- */
+#chat-container {
+    background-color: var(--bg-white);
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    width: 100%;
+    max-width: 450px; /* Slightly wider */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Ensures children don't bleed out of rounded corners */
+    height: 600px; /* Fixed height for better presence */
+}
+
+/* --- Chat Header --- */
+#chat-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--bg-white);
+}
+
+#chat-header h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: var(--text-dark);
+}
+
+.status-dot {
+    height: 10px;
+    width: 10px;
+    background-color: #bbb;
+    border-radius: 50%;
+    display: inline-block;
+}
+.status-dot.online { background-color: #31a24c; }
+
+
+/* --- Message Area --- */
+#chat-messages {
+    flex: 1; /* Takes up remaining vertical space */
+    overflow-y: auto;
+    padding: 20px;
+    background-color: var(--bg-light);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Custom Scrollbar Styling (Webkit browsers) */
+#chat-messages::-webkit-scrollbar {
+    width: 8px;
+}
+#chat-messages::-webkit-scrollbar-track {
+    background: transparent;
+}
+#chat-messages::-webkit-scrollbar-thumb {
+    background-color: rgba(0,0,0,0.2);
+    border-radius: 4px;
+}
+
+
+/* --- Message Bubbles --- */
+.message-group {
+    display: flex;
+    flex-direction: column;
+    max-width: 80%;
+}
+
+.message-bubble {
+    padding: 12px 16px;
+    border-radius: 18px;
+    position: relative;
+    word-wrap: break-word;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.message-bubble p {
+    margin: 0;
+}
+
+.timestamp {
+    font-size: 0.7rem;
+    color: var(--text-medium);
+    margin-top: 4px;
+    padding: 0 4px;
+}
+
+/* RECEIVED Messages (Left side, Gray) */
+.message-group.received {
+    align-self: flex-start;
+}
+
+.message-group.received .message-bubble {
+    background-color: var(--bubble-received);
+    color: var(--text-dark);
+    border-bottom-left-radius: 4px; /* Subtle corner tweak */
+}
+
+/* SENT Messages (Right side, Blue) */
+.message-group.sent {
+    align-self: flex-end;
+    align-items: flex-end; /* Aligns timestamp to right */
+}
+
+.message-group.sent .message-bubble {
+    background-color: var(--primary-color);
+    color: white;
+    border-bottom-right-radius: 4px; /* Subtle corner tweak */
+}
+
+
+/* --- Input Area --- */
+#chat-input-area {
+    display: flex;
+    gap: 10px;
+    padding: 15px;
+    background-color: var(--bg-white);
+    border-top: 1px solid var(--border-color);
+}
+
+#message-input {
+    flex: 1;
+    padding: 12px 20px;
+    border: none;
+    background-color: var(--bg-light);
+    border-radius: 24px; /* Pill shape */
+    font-size: 0.95rem;
+    outline: none;
+    transition: box-shadow 0.2s;
+}
+
+#message-input:focus {
+    box-shadow: 0 0 0 2px var(--primary-color) inset;
+}
+
+#send-button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+#send-button:hover {
+    background-color: var(--primary-dark);
+}
+#send-button:active {
+    transform: scale(0.95);
+}
+
+#send-button svg {
+    margin-left: -2px; /* slight visual adjustment for the icon center */
+}
